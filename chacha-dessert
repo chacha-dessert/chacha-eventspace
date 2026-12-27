@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>茶洽 cha² @ Kota Damansara — Venue Rental &amp; Event Inquiry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #E3D625;
+      --cream: #FAFAD8;
+      --sand: #CAC5A0;
+      --olive: #6C6953;
+      --terracotta: #E07A5F;
+      --sage: #8FB996;
+      --rust: #A44A3F;
+      --charcoal: #2E2E2E;
+      --teal: #4F7C74;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-head: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      padding: 10px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 2px solid var(--sand);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(46,46,46,0.08);
+    }
+    .hero {
+      background: var(--yellow);
+      padding: 18px 16px;
+      border-bottom: 2px solid var(--sand);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+    .hero h1 { font-family: var(--font-head); font-size: 19px; font-weight: 800; }
+    .hero p { font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+    .sub-bar { background: var(--charcoal); color: var(--cream); font-size: 11.5px; padding: 8px 16px; }
+    .content { padding: 16px; }
+    .notice-box {
+      background: var(--cream);
+      border: 1.5px solid var(--sand);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      background: var(--olive);
+      color: #FFFFFF;
+      font-family: var(--font-head);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 18px 0 12px;
+    }
+    .field { margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--sand);
+      border-radius: 8px;
+      background: #FFFDF0;
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--charcoal);
+    }
+    textarea { min-height: 70px; }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+    .choice-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--sand);
+      border-radius: 10px;
+      background: #FFFDF8;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .choice-card input { width: auto; min-height: 0; margin: 0; }
+    .space-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .space-option {
+      border: 2px solid var(--sand);
+      border-radius: 12px;
+      padding: 12px;
+      background: #FFFDF8;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .space-option.active { border-color: var(--charcoal); background: var(--cream); }
+    .space-option img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #ECE8D2;
+    }
+    .space-head { display: flex; align-items: center; gap: 8px; font-family: var(--font-head); font-size: 13px; font-weight: 800; }
+    .space-head input { width: auto; min-height: 0; }
+    .space-desc { font-size: 12px; color: var(--olive); }
+    .hint { font-size: 12px; color: var(--olive); margin-top: 4px; }
+    .warn { font-size: 12px; font-weight: 700; color: var(--rust); margin-top: 4px; display: none; }
+    .estimate-box {
+      background: var(--cream);
+      border: 1.5px solid var(--sand);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFDF8;
+      border: 1.5px solid var(--sand);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .check-row input { width: auto; min-height: 0; margin-top: 3px; }
+    .btn-submit {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      background: var(--yellow);
+      color: var(--charcoal);
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 2.5px solid var(--charcoal);
+      margin-top: 16px;
+      cursor: pointer;
+    }
+    .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--olive); }
+    .wa-fallback {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #E8F8EC;
+      border: 2px solid #25D366;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .wa-fallback a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin-top: 8px;
+      background: #25D366;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+    .footer {
+      background: var(--charcoal);
+      color: var(--yellow);
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 12px;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+    }
+    @media (max-width: 640px) {
+      .grid-2, .space-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>茶洽 cha² @ Kota Damansara</h1>
+      <p>Venue Rental &amp; Event Inquiry • Up to 70+ Guests</p>
+    </div>
+    <div class="sub-bar">47-2, Jalan PJU 5/10, Dataran Sunway, Kota Damansara • Quotations within 24–48 hrs</div>
+
+    <div class="content">
+      <div class="notice-box">
+        Thank you for considering <b>茶洽 (Cha Cha)</b> for your upcoming event. Once submitted, we’ll review your request and share a personalised quotation within <b>24–48 hours</b>. For urgent events within <b>72 hours</b>, WhatsApp <b>011-5504 3096</b> after submitting.
+      </div>
+
+      <div class="section-title">1. CONTACT &amp; BILLING INFORMATION</div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="contactPerson">Contact Person *</label>
+          <input type="text" id="contactPerson" required placeholder="Full name">
+        </div>
+        <div class="field">
+          <label for="phone">Contact Number (WhatsApp) *</label>
+          <input type="tel" id="phone" required placeholder="e.g. 012-3456789">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="referralCode">Referral Code (Optional)</label>
+          <input type="text" id="referralCode" placeholder="If any">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="billingName">Billing Name (If Relevant)</label>
+          <input type="text" id="billingName" placeholder="Company or organizer name">
+        </div>
+        <div class="field">
+          <label for="billingAddress">Billing Address (If Relevant)</label>
+          <input type="text" id="billingAddress" placeholder="Invoice billing address">
+        </div>
+      </div>
+
+      <div class="section-title">2. EVENT LOGISTICS</div>
+      <div class="field">
+        <label>Type of Event *</label>
+        <div class="choice-grid" id="eventTypeGroup">
+          <label class="choice-card"><input type="radio" name="eventType" value="Birthday Party"> Birthday Party</label>
+          <label class="choice-card"><input type="radio" name="eventType" value="Cupsleeve Event"> Cupsleeve Event</label>
+          <label class="choice-card"><input type="radio" name="eventType" value="Workshop & Training"> Workshop &amp; Training</label>
+          <label class="choice-card"><input type="radio" name="eventType" value="Corporate Meeting"> Corporate Meeting</label>
+          <label class="choice-card"><input type="radio" name="eventType" value="Fan Gathering"> Fan Gathering</label>
+          <label class="choice-card"><input type="radio" name="eventType" value="Other"> Other</label>
+        </div>
+        <input type="text" id="eventTypeOther" style="margin-top:8px;display:none;" placeholder="Specify other event type">
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="eventDate">Preferred Date of Event *</label>
+          <input type="date" id="eventDate" required>
+        </div>
+        <div class="field">
+          <label for="guestCount">Estimated Number of Guests (Max 70 Pax) *</label>
+          <input type="number" id="guestCount" min="1" max="70" value="30" oninput="validatePax()">
+          <div class="warn" id="paxWarn">Maximum capacity is 70 pax. Please adjust or note overflow in remarks.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Time Slot(s) *</label>
+        <div class="choice-grid">
+          <label class="choice-card"><input type="checkbox" class="slot-cb" value="Non-Peak (12pm–6pm)"> Non-Peak: 12pm – 6pm</label>
+          <label class="choice-card"><input type="checkbox" class="slot-cb" value="Peak (6pm–12am)"> Peak: 6pm – 12am</label>
+        </div>
+      </div>
+
+      <div class="section-title">3. SPACE ARRANGEMENT</div>
+      <div class="space-grid">
+        <label class="space-option" id="cardFull" onclick="selectSpace('Option A: Entire Co-working Space (Private - Up to 70 pax)', 'cardFull')">
+          <div class="space-head">
+            <input type="radio" name="spaceOption" value="Option A: Entire Co-working Space (Private - Up to 70 pax)">
+            Option A: Entire Space (Private)
+          </div>
+          <img id="imgFull" src="space-full.jpg" alt="Entire Co-working Space">
+          <div class="space-desc">Exclusive access up to 70 pax. No public guests in this section.</div>
+        </label>
+
+        <label class="space-option" id="cardHalf" onclick="selectSpace('Option B: Half Co-working Space (Semi-Private - Up to 30 pax)', 'cardHalf')">
+          <div class="space-head">
+            <input type="radio" name="spaceOption" value="Option B: Half Co-working Space (Semi-Private - Up to 30 pax)">
+            Option B: Half Space (Semi-Private)
+          </div>
+          <img id="imgHalf" src="space-half.jpg" alt="Half Co-working Space">
+          <div class="space-desc">Up to 30 pax. Other half of the space remains open to the public.</div>
+        </label>
+      </div>
+
+      <div class="section-title">4. F&amp;B CATERING (CUSTOMISABLE)</div>
+      <div class="hint" style="margin-bottom:10px;">
+        Full catering starts from <b>RM 25 / pax</b> (minimum <b>20 pax</b> required). Standard package includes 2 Mains, Sides, and House Specialty Tea Drinks.
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="cateringPax">Number of Pax Required for F&amp;B / Catering *</label>
+          <input type="number" id="cateringPax" min="0" value="0" oninput="updateCateringEstimate()">
+          <div class="warn" id="cateringWarn">Catering minimum is 20 pax (0 = no catering package selected).</div>
+        </div>
+        <div class="field">
+          <label for="outsideFnb">Outside Food &amp; Beverage? *</label>
+          <select id="outsideFnb">
+            <option value="No">No</option>
+            <option value="Yes">Yes (cleaning fee may apply)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Catering Preference (If Applicable)</label>
+        <div class="choice-grid">
+          <label class="choice-card"><input type="checkbox" class="cat-cb" value="Western"> Western</label>
+          <label class="choice-card"><input type="checkbox" class="cat-cb" value="Oriental"> Oriental</label>
+          <label class="choice-card"><input type="checkbox" class="cat-cb" value="Malaysian"> Malaysian</label>
+          <label class="choice-card"><input type="checkbox" class="cat-cb" value="Japanese"> Japanese</label>
+          <label class="choice-card"><input type="checkbox" class="cat-cb" value="Muslim-Friendly"> Muslim-Friendly</label>
+          <label class="choice-card"><input type="checkbox" class="cat-cb" value="Other"> Other</label>
+        </div>
+      </div>
+
+      <div class="estimate-box" id="cateringEstimateBox">
+        Indicative Catering Estimate: RM 0.00 (excludes space rental &amp; RM 200 refundable deposit)
+      </div>
+
+      <div class="section-title">5. EQUIPMENT, DEPOSIT &amp; DECLARATION</div>
+      <div class="field">
+        <label>Equipment &amp; Facilities Required *</label>
+        <div class="choice-grid">
+          <label class="choice-card"><input type="checkbox" class="eq-cb" value="Projector"> Projector</label>
+          <label class="choice-card"><input type="checkbox" class="eq-cb" value="Speaker"> Speaker</label>
+          <label class="choice-card"><input type="checkbox" class="eq-cb" value="Microphone"> Microphone</label>
+          <label class="choice-card"><input type="checkbox" class="eq-cb" value="Whiteboard"> Whiteboard</label>
+          <label class="choice-card"><input type="checkbox" class="eq-cb" value="Easel Stand"> Easel Stand</label>
+          <label class="choice-card"><input type="checkbox" class="eq-cb" value="Not required"> Not required</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notes">Additional Remarks / Dietary Notes</label>
+        <textarea id="notes" placeholder="Setup requests, AV timing, allergies, etc."></textarea>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="depositAgreed">
+        <span><b>Security Deposit Acknowledgement (RM 200) *:</b> I agree to pay the refundable RM 200 security deposit upon confirmation (held against damages).</span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="termsAgreed">
+        <span><b>T&amp;C Acknowledgement *:</b> I have read and acknowledged the Terms &amp; Conditions at <a href="https://www.chachadesserts.com/terms-conditions" target="_blank" rel="noopener noreferrer">chachadesserts.com/terms-conditions</a>.</span>
+      </label>
+
+      <div class="field">
+        <label for="signature">Digital Signature (Full Name as per IC) *</label>
+        <input type="text" id="signature" required placeholder="Type your full name">
+      </div>
+
+      <button type="button" class="btn-submit" onclick="submitEnquiry()">
+        LOG ENQUIRY &amp; SEND VIA WHATSAPP (+6011-5504 3096)
+      </button>
+      <div class="status-msg" id="statusMsg" aria-live="polite"></div>
+
+      <div class="wa-fallback" id="waFallbackBox">
+        <div style="font-size:13px;font-weight:700;color:#14532D;">Enquiry logged. Tap below if WhatsApp did not open:</div>
+        <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer">OPEN WHATSAPP NOW</a>
+      </div>
+    </div>
+
+    <div class="footer">Orbitous F&amp;B Sdn Bhd • 茶洽 Cha Cha Dessert Cafe • Kota Damansara</div>
+  </div>
+
+  <script>
+    const EVENT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFcwUnlAwORMVHU9RjknW0vh1DrZp8hNhgwhEjvSqTogIA2NmgGdyPZAYXycPYw_vmCg/exec";
+    const WA_PHONE = "601155043096";
+
+    const SPACE_PHOTOS = {
+      full: "space-full.jpg",
+      half: "space-half.jpg"
+    };
+    document.getElementById("imgFull").src = SPACE_PHOTOS.full;
+    document.getElementById("imgHalf").src = SPACE_PHOTOS.half;
+
+    document.querySelectorAll('input[name="eventType"]').forEach(r => {
+      r.addEventListener("change", () => {
+        const otherInput = document.getElementById("eventTypeOther");
+        otherInput.style.display = r.value === "Other" && r.checked ? "block" : "none";
+      });
+    });
+
+    function selectSpace(value, cardId) {
+      document.querySelectorAll(".space-option").forEach(el => el.classList.remove("active"));
+      document.getElementById(cardId).classList.add("active");
+      const radio = document.querySelector(`input[name="spaceOption"][value="${value}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    function validatePax() {
+      const pax = Number(document.getElementById("guestCount").value) || 0;
+      document.getElementById("paxWarn").style.display = pax > 70 ? "block" : "none";
+    }
+
+    function updateCateringEstimate() {
+      const pax = Math.max(0, parseInt(document.getElementById("cateringPax").value, 10) || 0);
+      const warn = document.getElementById("cateringWarn");
+      warn.style.display = (pax > 0 && pax < 20) ? "block" : "none";
+      const est = pax * 25;
+      document.getElementById("cateringEstimateBox").textContent =
+        `Indicative Catering Estimate: RM ${est.toFixed(2)} (excludes space rental & RM 200 refundable deposit)`;
+    }
+
+    function checkedValues(selector) {
+      return Array.from(document.querySelectorAll(selector))
+        .filter(el => el.checked)
+        .map(el => el.value);
+    }
+
+    function submitEnquiry() {
+      const contactPerson = document.getElementById("contactPerson").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const eventDate = document.getElementById("eventDate").value;
+      const guestCount = Math.max(1, parseInt(document.getElementById("guestCount").value, 10) || 0);
+      const timeSlots = checkedValues(".slot-cb");
+      const spaceRadio = document.querySelector('input[name="spaceOption"]:checked');
+      const eventRadio = document.querySelector('input[name="eventType"]:checked');
+      const eventType = eventRadio
+        ? (eventRadio.value === "Other"
+            ? (document.getElementById("eventTypeOther").value.trim() || "Other")
+            : eventRadio.value)
+        : "";
+      const cateringPax = Math.max(0, parseInt(document.getElementById("cateringPax").value, 10) || 0);
+      const cateringPrefs = checkedValues(".cat-cb");
+      const outsideFnb = document.getElementById("outsideFnb").value;
+      const equipment = checkedValues(".eq-cb").join(", ");
+      const depositAgreed = document.getElementById("depositAgreed").checked;
+      const termsAgreed = document.getElementById("termsAgreed").checked;
+      const signature = document.getElementById("signature").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+
+      if (!contactPerson || !phone || !email) return alert("Please complete Contact Person, WhatsApp Number, and Email.");
+      if (!eventType) return alert("Please select a Type of Event.");
+      if (!eventDate || timeSlots.length === 0) return alert("Please choose a Preferred Date and at least one Time Slot.");
+      if (!spaceRadio) return alert("Please select a Preferred Booking Area (Option A or Option B).");
+      if (equipment.length === 0) return alert("Please select Equipment & Facilities Required (or Not required).");
+      if (!depositAgreed || !termsAgreed || !signature) {
+        return alert("Please acknowledge the RM 200 deposit, T&Cs, and enter your Digital Signature.");
+      }
+
+      const enquiryRef = "EVT-" + String(Date.now()).slice(-6);
+      const cateringEstimate = `RM ${(cateringPax * 25).toFixed(2)}`;
+
+      const payload = {
+        formType: "event_enquiry",
+        enquiryRef,
+        referralCode: document.getElementById("referralCode").value.trim(),
+        contactPerson,
+        phone,
+        email,
+        billingName: document.getElementById("billingName").value.trim(),
+        billingAddress: document.getElementById("billingAddress").value.trim(),
+        eventType,
+        eventDate,
+        timeSlots,
+        guestCount,
+        spaceOption: spaceRadio.value,
+        cateringPax,
+        cateringPrefs,
+        outsideFnb,
+        equipment,
+        cateringEstimate,
+        depositAgreed,
+        termsAgreed,
+        signature,
+        notes
+      };
+
+      const msg =
+        `Hi Cha Cha! Event Space Rental Inquiry (${enquiryRef}):\n\n` +
+        `Contact: ${contactPerson} (${phone})\n` +
+        `Email: ${email}\n` +
+        `Event: ${eventType}\n` +
+        `Date: ${eventDate} | Slots: ${timeSlots.join(", ")}\n` +
+        `Guests: ${guestCount} pax\n` +
+        `Space: ${spaceRadio.value}\n` +
+        `Catering: ${cateringPax} pax (${cateringEstimate}) | Prefs: ${cateringPrefs.join(", ") || "-"}\n` +
+        `Outside F&B: ${outsideFnb}\n` +
+        `Equipment: ${equipment}\n` +
+        `RM200 Deposit Agreed: Yes | T&C Agreed: Yes | Sig: ${signature}` +
+        (notes ? `\nNotes: ${notes}` : "");
+
+      const waUrl = `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(msg)}`;
+      document.getElementById("waDirectLink").href = waUrl;
+      document.getElementById("waFallbackBox").style.display = "block";
+
+      if (EVENT_SCRIPT_URL && !EVENT_SCRIPT_URL.includes("YOUR_EVENT_DEPLOYMENT_ID")) {
+        document.getElementById("statusMsg").textContent = "Logging enquiry to Google Sheets...";
+        fetch(EVENT_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+
+      document.getElementById("statusMsg").textContent = `Enquiry ${enquiryRef} queued. Opening WhatsApp...`;
+      window.location.href = waUrl;
+    }
+  </script>
+</body>
+</html>
