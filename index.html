@@ -116,6 +116,12 @@
       object-fit: cover;
       border-radius: 8px;
       background: #ECE8D2;
+      color: var(--olive);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .space-head { display: flex; align-items: center; gap: 8px; font-family: var(--font-head); font-size: 13px; font-weight: 800; }
     .space-head input { width: auto; min-height: 0; }
@@ -387,8 +393,20 @@
       full: "space-full.jpg",
       half: "space-half.jpg"
     };
-    document.getElementById("imgFull").src = SPACE_PHOTOS.full;
-    document.getElementById("imgHalf").src = SPACE_PHOTOS.half;
+
+    function bindSpacePhoto(imgId, src, label) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
+      img.onerror = () => {
+        img.onerror = null;
+        img.alt = `${label} — photo coming soon`;
+        img.style.background = "#ECE8D2";
+      };
+      img.src = src;
+    }
+
+    bindSpacePhoto("imgFull", SPACE_PHOTOS.full, "Option A: Entire Space");
+    bindSpacePhoto("imgHalf", SPACE_PHOTOS.half, "Option B: Half Space");
 
     document.querySelectorAll('input[name="eventType"]').forEach(r => {
       r.addEventListener("change", () => {
